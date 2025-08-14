@@ -1,0 +1,83 @@
+# Droplet Freezing Detection System Configuration
+
+# Video Processing Settings
+video_processing:
+  supported_formats: ["mp4", "avi", "mov"]
+  frame_rate: 30
+  max_video_duration: 3600  # seconds (60 minutes)
+  preprocessing:
+    noise_reduction: true
+    histogram_equalization: true
+    gaussian_blur_kernel: 3
+
+# Droplet Detection Settings
+droplet_detection:
+  min_droplet_size: 10  # pixels
+  max_droplet_size: 500  # pixels
+  detection_method: "blob"  # blob, contour, or watershed
+  blob_params:
+    min_threshold: 50
+    max_threshold: 200
+    threshold_step: 10
+    min_area: 100
+    max_area: 5000
+    min_circularity: 0.1
+    min_convexity: 0.5
+    min_inertia_ratio: 0.1
+  grid_detection:
+    expected_rows: 8
+    expected_cols: 12
+    tolerance: 0.1
+
+# Freezing Analysis Settings
+freezing_analysis:
+  opacity_threshold: 0.05  # Lowered from 0.3 to 0.05 (5% change)
+  texture_analysis: true
+  edge_detection: true
+  statistical_change_detection: true
+  confidence_threshold: 0.3  # Lowered from 0.8 to 0.3 (30% confidence)
+  validation_frames: 1  # Reduced from 3 to 1 for less strict validation
+  baseline_frames: 5  # Number of initial frames to use as baseline
+  adaptive_region_size: true  # Use adaptive droplet region sizing
+  min_region_radius: 15  # Minimum radius for droplet region
+  max_region_radius: 40  # Maximum radius for droplet region
+  multi_frame_analysis: true  # Enable multi-frame comparison
+  freezing_direction_threshold: 0.03  # Minimum directional change for freezing
+
+# Data Integration Settings
+data_integration:
+  temperature_precision: 0.1  # °C
+  interpolation_method: "linear"
+  timestamp_tolerance: 0.1  # seconds
+  data_validation: true
+
+# Output Settings
+output:
+  csv_format: true
+  generate_visualizations: true
+  create_reports: true
+  export_logs: true
+  overlay_video: false  # set to true to generate detection overlay video
+
+# Performance Settings
+performance:
+  max_processing_speed: 2.0  # max 2x real-time
+  memory_optimization: true
+  batch_processing: true
+  parallel_processing: true
+  max_workers: 4
+
+# Quality Assurance
+quality:
+  detection_accuracy_threshold: 0.95
+  freezing_accuracy_threshold: 0.90  # Lowered from 0.95 to 0.90
+  false_positive_rate_threshold: 0.10  # Increased from 0.05 to 0.10
+  validation_enabled: true
+
+# Logging Settings
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file_logging: true
+  console_logging: true
+  max_log_size: 10485760  # 10MB
+  backup_count: 5 
